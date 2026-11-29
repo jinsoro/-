@@ -1724,8 +1724,8 @@ function renderPlanner(){
   const tasks=(plannerTasks[key]||[]).slice().sort((x,y)=>(x.time||'').localeCompare(y.time||''));
   const prepared=tasks.map(t=>{
     const p=(t.time||'00:00').split(':').map(Number),start=Math.max(0,Math.min(1439,(p[0]||0)*60+(p[1]||0))),duration=Math.max(0,Number(t.duration)||0);
-    const phone=extractTaskPhone(t.phone||((t.desc||'')+' '+(t.title||'')+' '+(t.address||''))),sourceText=(t.desc||'')+' '+(t.title||'');
-    const address=String(t.address||'').trim() || (/(улица|ул\.?|проспект|пр-т|пр\.?|переулок|пер\.?|дом|д\.?|корпус|строение|стр\.?|квартира|кв\.?|офис|набережная|шоссе|бульвар|площадь|\d{1,4}\s*[а-яa-z]?\s*[,])/i.test(sourceText)?sourceText.trim():'');
+    const phone=extractTaskPhone(t.phone||((t.desc||'')+' '+(t.title||'')+' '+(t.address||'')));
+    const address=String(t.address||'').trim();
     const effectiveDuration=duration||60;
     return {t,start,end:start+effectiveDuration,duration,phone,address,title:t.title||phone||address||t.desc||'Задача'};
   }).filter(x=>!plannerSettings.hideCompleted||!x.t.completed);
